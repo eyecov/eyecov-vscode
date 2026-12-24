@@ -2,7 +2,7 @@
 /**
  * Verify the EyeCov MCP server runs and responds to initialize + tools/call.
  * Spawns out/mcp/server.js, drives it via stdio (newline-delimited JSON-RPC),
- * and exits 0 only if coverage_file returns a valid response.
+ * and checks coverage_file against the committed LCOV fixture.
  */
 
 import { spawn } from "node:child_process";
@@ -34,8 +34,10 @@ let rl;
 async function main() {
   console.error(ansiTextLogo);
 
+  const workspace = path.join(repoRoot, "test-workspace");
   proc = spawn(process.execPath, [serverPath], {
-    cwd: repoRoot,
+    cwd: workspace,
+    env: { ...process.env, EYECOV_WORKSPACE_ROOTS: workspace },
     stdio: ["pipe", "pipe", "inherit"],
   });
 
@@ -72,11 +74,11 @@ async function main() {
     method: "tools/call",
     params: {
       name: "coverage_file",
-      arguments: { query: "GetEmployeeAction.php" },
+      arguments: { query: "src/demo.ts" },
     },
   });
 
-  let toolResult = null;
+  let toolResult;
   while (true) {
     const line = await readLine();
     const msg = JSON.parse(line);
@@ -107,12 +109,14 @@ async function main() {
 
   const structured = result.structuredContent ?? result;
   if (
-    typeof structured.query !== "string" ||
-    typeof structured.resolved !== "boolean" ||
-    typeof structured.matchCount !== "number"
+    structured.query !== "src/demo.ts" ||
+    structured.resolved !== true ||
+    structured.matchCount !== 1 ||
+    structured.matches?.[0]?.coveredLines !== 4 ||
+    structured.matches?.[0]?.uncoveredLines !== 1
   ) {
     console.error(
-      "tools/call result missing query/resolved/matchCount:",
+      "Unexpected coverage for test-workspace/src/demo.ts:",
       structured,
     );
     process.exit(1);

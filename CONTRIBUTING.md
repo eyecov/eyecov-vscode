@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node.js 22+ (see [.nvmrc](.nvmrc); use `nvm use` or set Node 22 as default)
+- Node.js 24.5+ (see [.nvmrc](.nvmrc); use `nvm use` or set Node 24 as default)
 - npm
 
 ## Setup

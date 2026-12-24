@@ -4,6 +4,9 @@ import * as path from "node:path";
 import * as vscode from "vscode";
 
 async function typeAndCaptureNextChange(text: string) {
+  await vscode.commands.executeCommand(
+    "workbench.action.focusActiveEditorGroup",
+  );
   return await new Promise<vscode.TextDocumentChangeEvent>((resolve) => {
     const disposable = vscode.workspace.onDidChangeTextDocument((event) => {
       disposable.dispose();
@@ -15,6 +18,9 @@ async function typeAndCaptureNextChange(text: string) {
 }
 
 async function executeCommandAndCaptureNextChange(command: string) {
+  await vscode.commands.executeCommand(
+    "workbench.action.focusActiveEditorGroup",
+  );
   return await new Promise<vscode.TextDocumentChangeEvent>((resolve) => {
     const disposable = vscode.workspace.onDidChangeTextDocument((event) => {
       disposable.dispose();

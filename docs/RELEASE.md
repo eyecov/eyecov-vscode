@@ -1,6 +1,6 @@
 # Release
 
-Use Node 22+.
+Use Node 24.5+.
 
 Run the gate before publishing:
 
@@ -9,7 +9,7 @@ npm run compile
 npm test
 npm run test:mcp
 npm run package
-npx vsce ls
+npx vsce ls --no-dependencies
 ```
 
 `vsce ls` should stay boring. It should contain compiled output, package metadata, README, license, logo, and runtime media.
@@ -19,7 +19,7 @@ It should not contain source, private agent files, coverage samples, local edito
 Publish to VS Code Marketplace:
 
 ```bash
-npx vsce publish
+npx vsce publish --packagePath eyecov-vscode-<version>.vsix
 ```
 
 Publish the same VSIX to Open VSX so Cursor and VSCodium users can install it:
