@@ -11,7 +11,7 @@ Keep those two paths aligned. If coverage behavior changes in one path, check th
 
 ## Commands
 
-Use Node 22+.
+Use Node 24.5+.
 
 ```bash
 npm install

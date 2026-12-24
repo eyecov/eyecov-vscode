@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.33 - 2026-12-24
+
+### Fixed
+
+- Read XML coverage reports with whitespace before the XML declaration. EyeCov now declares its XML parser directly.
+- Keep compiled extension tests and their source maps out of the VSIX.
+
+### Changed
+
+- Update the MCP SDK, Zod and build tools. Development now requires Node.js 24.5 or later.
+
 ## 0.2.32 - 2026-06-04
 
 ### Added

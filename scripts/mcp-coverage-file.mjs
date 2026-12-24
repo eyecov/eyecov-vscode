@@ -64,7 +64,7 @@ async function main() {
     },
   });
 
-  let toolResult = null;
+  let toolResult;
   while (true) {
     const line = await readLine(rl);
     const msg = JSON.parse(line);

@@ -2,7 +2,7 @@
   "name": "eyecov-vscode",
   "displayName": "EyeCov",
   "description": "Display code coverage in VS Code editor",
-  "version": "0.2.32",
+  "version": "0.2.33",
   "publisher": "eyecov",
   "license": "MIT",
   "icon": "images/eyecov-logo-256.png",
@@ -146,29 +146,37 @@
     "compile:tests": "tsc -p tsconfig.test.json",
     "compile:all": "npm run compile && npm run compile:tests",
     "test:extension": "npm run compile:all && vscode-test",
-    "package": "vsce package",
+    "package": "vsce package --no-dependencies",
     "export:zip": "git archive --format=zip --prefix=eyecov-vscode/ -o eyecov-vscode.zip HEAD"
   },
   "devDependencies": {
-    "@eslint/js": "^9.17.0",
-    "@oxlint/plugins": "^1.79.0",
-    "@types/node": "^20.0.0",
-    "@types/vscode": "^1.105.0",
-    "@vitest/coverage-v8": "^3.2.4",
-    "@vscode/test-cli": "^0.0.12",
-    "@vscode/test-electron": "^3.1.0",
-    "esbuild": "^0.27.4",
-    "eslint": "^9.17.0",
-    "eslint-config-prettier": "^10.0.1",
-    "oxlint": "^1.79.0",
-    "prettier": "^3.4.2",
-    "typescript": "^5.0.0",
-    "typescript-eslint": "^8.18.0",
-    "vitest": "^3.2.4",
-    "vsce": "^2.15.0"
+    "@eslint/js": "^10.0.1",
+    "@oxlint/plugins": "^1.99.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.19.5",
+    "@types/vscode": "1.105.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "oxlint": "^1.99.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.27.1",
-    "zod": "^4.3.6"
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "xml2js": "^0.6.2",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "@vscode/test-cli": {
+      "glob": "^15.0.10"
+    },
+    "minimatch": "^11.0.22"
   }
 }

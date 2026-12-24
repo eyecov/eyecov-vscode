@@ -48,7 +48,7 @@ npm run package
 
 `npm run compile` is the gate check — it must pass before committing (runs lint, format:check, typecheck, and esbuild). CI runs the same checks plus `npm test`.
 
-Node.js 22+ required (see `.nvmrc`; use `nvm use`).
+Node.js 24.5+ required (see `.nvmrc`; use `nvm use`).
 
 ## Architecture
 

@@ -42,9 +42,7 @@ export function parseOpenCoverXml(xml: string): OpenCoverParseResult {
   >();
   const modules = toArray(
     (root.Modules as XmlNode | undefined)?.Module as
-      | XmlNode
-      | XmlNode[]
-      | undefined,
+      XmlNode | XmlNode[] | undefined,
   );
 
   for (const module of modules) {
@@ -61,23 +59,18 @@ export function parseOpenCoverXml(xml: string): OpenCoverParseResult {
 
     const classNodes = toArray(
       (module.Classes as XmlNode | undefined)?.Class as
-        | XmlNode
-        | XmlNode[]
-        | undefined,
+        XmlNode | XmlNode[] | undefined,
     );
     for (const classNode of classNodes) {
       const methodNodes = toArray(
         (((classNode.Methods as XmlNode | undefined)?.Method as
-          | XmlNode
-          | XmlNode[]
-          | undefined) ?? []) as XmlNode | XmlNode[] | undefined,
+          XmlNode | XmlNode[] | undefined) ?? []) as
+          XmlNode | XmlNode[] | undefined,
       );
       for (const methodNode of methodNodes) {
         const sequencePoints = toArray(
           (methodNode.SequencePoints as XmlNode | undefined)?.SequencePoint as
-            | XmlNode
-            | XmlNode[]
-            | undefined,
+            XmlNode | XmlNode[] | undefined,
         );
         for (const point of sequencePoints) {
           const fileId =

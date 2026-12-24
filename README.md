@@ -239,7 +239,7 @@ Formats are tried in order; the first with coverage for the file is used. Paths 
 
 - **VS Code 1.105.0+** or a compatible editor (Cursor, Antigravity)
 - Coverage from at least one supported format in the workspace
-- **Node.js 22+** for building and development (see [.nvmrc](.nvmrc))
+- **Node.js 24.5+** for building and development (see [.nvmrc](.nvmrc))
 
 ---
 

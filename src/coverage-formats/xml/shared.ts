@@ -125,12 +125,15 @@ export function parseXmlDocument(xml: string, rootKey: string): XmlNode | null {
       trim: true,
       normalize: false,
     });
-    parser.parseString(xml, (err: Error | null, result: unknown) => {
-      if (err) {
-        throw err;
-      }
-      parsed = result;
-    });
+    parser.parseString(
+      xml.trimStart(),
+      (err: Error | null, result: unknown) => {
+        if (err) {
+          throw err;
+        }
+        parsed = result;
+      },
+    );
   } catch {
     return null;
   }

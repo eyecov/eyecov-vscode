@@ -4,6 +4,7 @@
 .cursor/**
 .github/**
 src/**
+out/test/**
 temp/**
 coverage/**
 coverage-samples/**
@@ -20,7 +21,7 @@ eslint.config.mjs
 oxlint.config.ts
 tsconfig.json
 tsconfig.test.json
-vitest.config.ts
+vitest.config.mts
 .vscodeignore
 .eyecov/**
 *.md
